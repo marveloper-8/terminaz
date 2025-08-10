@@ -4,11 +4,13 @@ import (
 	"fmt"
 	"os"
 
-	"terminaz/internal/run"
+	"terminaz/internal/terminal"
 )
 
 func main() {
-	if err := run.Run(); err != nil {
+	// Create and start the enhanced terminal
+	interceptor := terminal.NewCommandInterceptor()
+	if err := interceptor.StartEnhancedTerminal(); err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}
